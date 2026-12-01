@@ -1,63 +1,45 @@
-# 🎬 ComfyUI PRO 6000 (96GB) 文生视频全能工作站 — Google Colab 版
+# 🚀 Google Colab 高算力 AI 工作站合集（H100 / A100 / RTX PRO 6000）
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/fantasylidong/my-colab/blob/main/ComfyUI_PRO6000_Video_Studio.ipynb)
+本仓库收录两套开箱即用的 Google Colab 旗舰 Notebook，面向 **H100 (80GB) / A100 (80GB/40GB) / G4 RTX PRO 6000 (96GB)** 优化：
 
-本项目提供一个开箱即用的 Google Colab Notebook（[`ComfyUI_PRO6000_Video_Studio.ipynb`](./ComfyUI_PRO6000_Video_Studio.ipynb)）与提示词参数手册（[`PROMPTS_GUIDE.md`](./PROMPTS_GUIDE.md)），专为 **Google Colab Pro+ 的 G4（NVIDIA RTX PRO 6000 Blackwell 96GB）** 打造，同时兼容 H100 / A100 / L4 等 GPU。
+1. **💻 H100 / A100 超长上下文编程与多模态工作站（通吃任意 Hugging Face 链接）**
+   [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/fantasylidong/my-colab/blob/main/vLLM_H100_Coding_Station.ipynb)
+   * 文件：[`vLLM_H100_Coding_Station.ipynb`](./vLLM_H100_Coding_Station.ipynb)
+   * 直接粘贴任意 Hugging Face 链接（如最新版 Qwen 3.x / 3.8 / 4.x、Devstral、DeepSeek 或视觉多模态 VLM），自动预检显存与上下文上限，开启 **FP8 + FP8 KV Cache + Prefix Caching**，一键暴露带安全 `API_KEY` 的 **OpenAI 兼容公网 API**（直连本地 VS Code 的 Cline / Roo Code / Continue）并自带可选 **多模态 Gradio 网页聊天室（对话自动存 Google Drive）**。
 
-支持在 **ComfyUI 可视化界面** 中一键切换 **Wan 2.2 / LTX-2.5（原生音画同步）/ HunyuanVideo 1.5** 三大主流开源视频模型，并自动拉取适配好 PRO 6000 满血版权重名的官方工作流，将所有生成的视频、参考图与工作流**实时自动保存到 Google Drive**。
-
----
-
-## 一、如何开通并选择 RTX PRO 6000（96GB）
-
-1. 打开 [Google Colab](https://colab.research.google.com/) 并订阅 **Colab Pro+ ($49.99/月，含 600 算力单元 CU)**。
-2. 直接点击页面顶部的 **Open in Colab** 蓝色徽章即可从 GitHub 一键打开 `ComfyUI_PRO6000_Video_Studio.ipynb`。
-3. 在 Colab 顶部菜单选择 **`代码执行程序 (Runtime) -> 更改运行时类型`**，硬件加速器选择 **G4 GPU（RTX PRO 6000 96GB）** 并保存。
+2. **🎬 ComfyUI 文生视频全能工作站（Wan 2.2 / LTX-2.5 音画同步 / HunyuanVideo 1.5）**
+   [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/fantasylidong/my-colab/blob/main/ComfyUI_PRO6000_Video_Studio.ipynb)
+   * 文件：[`ComfyUI_PRO6000_Video_Studio.ipynb`](./ComfyUI_PRO6000_Video_Studio.ipynb) ｜ 提示词手册：[`PROMPTS_GUIDE.md`](./PROMPTS_GUIDE.md)
+   * 支持在 ComfyUI 中一键切换三大主流开源视频模型，自动同步并适配高显存权重工作流，所有生成的视频、参考图与工作流实时自动保存到 **Google Drive**。
 
 ---
 
-## 二、Notebook 运行步骤（全程表单点选，无需改代码）
+## 💻 使用指南 A：H100 / A100 超长上下文编程与多模态工作站
 
-按顺序运行 Notebook 中的表单单元格：
-
-* **1️⃣ 检查 GPU 与 Blackwell 兼容环境**
-  自动检测显卡型号、显存、本地 SSD 剩余空间，并执行 CUDA 算子自检；如遇 Colab 镜像 PyTorch 尚未适配 Blackwell (`sm_120`)，会自动升级 `cu128` 轮子。
-* **2️⃣ 挂载 Google Drive（自动保存目录）**
-  在你的 Google Drive 自动创建 `MyDrive/ComfyUI_Video/`：
-  * `output/` — 所有生成的视频（`.mp4` / `.webp` 等）实时直写此处，断连不丢失
-  * `input/` — 图生视频（I2V）参考图目录
-  * `workflows/` — 自动同步的 PRO 6000 适配版工作流与你自建的工作流 `.json`
-  * *(大型模型权重默认放在 Colab 本地高速 SSD，下载快且不消耗免费 15GB 网盘；如果你有 200GB/2TB Google One 且想跨会话复用权重，可勾选 `CACHE_MODELS_ON_DRIVE`。)*
-* **3️⃣ 安装 ComfyUI 与核心视频插件**
-  自动安装 ComfyUI 官方本体 + `ComfyUI-Manager` + `ComfyUI-VideoHelperSuite`（导出 MP4 与音频合并必备）+ `ComfyUI-LTXVideo`（LTX-2.5 官方节点）+ `ComfyUI-KJNodes`，安装依赖时会自动保护 `torch` 不被旧版插件降级覆盖。
-* **4️⃣ 勾选下载三大开源视频模型 & 自动同步工作流**
-  * **Wan 2.2（阿里通义万相）**：默认勾选 **14B T2V 双专家（fp16 满血 / fp8_scaled 可选）** + 可选 4 步加速 LoRA + 可选 14B I2V / 5B TI2V。
-  * **LTX-2.5（Lightricks）**：**22B 原生音画同步生成**（同时输出匹配画面的音效与人声）+ Gemma4 12B 文本编码器 + 视频/音频双 VAE + 2x 空间放大器。
-  * **HunyuanVideo 1.5（腾讯混元）**：**720p 电影质感** T2V / I2V + Qwen2.5-VL 7B + ByT5 + 专属 VAE。
-  * **自动工作流同步**：开启 `SYNC_OFFICIAL_WORKFLOWS`（默认开启）后，会自动拉取对应模型的官方 ComfyUI 工作流并把里面的默认 `fp8` 权重名替换为你刚下载的 `fp16/bf16` 满血文件名，直接写入 Google Drive `workflows/` 目录！
-* **5️⃣（可选）自定义下载任意 LoRA / 额外权重**
-  支持填 Hugging Face 仓库文件路径或任意直链，直接放入对应 `models/` 子目录。
-* **6️⃣ 启动 ComfyUI 可视化界面**
-  默认通过 `cloudflared` 生成稳定公网链接（也可切换 `colab_proxy` Colab 内置代理），弹出卡片后点击蓝色按钮即可进入 ComfyUI。
-* **7️⃣ 实用工具**
-  一键查看 Google Drive 最近生成的视频清单与剩余空间，或一键清理 Colab 本地模型缓存腾出 SSD 空间（不会动 Google Drive 里的任何作品）。
+1. 点击上方 **编程工作站** 的 **Open in Colab** 徽章，在顶部菜单选择 **`代码执行程序 -> 更改运行时类型 -> H100（或 A100）`**。
+2. 依次运行 **1️⃣ → 2️⃣ → 3️⃣ → 4️⃣**：
+   * 在第 **3️⃣** 步 `MODEL_INPUT` 中直接粘贴你想跑的 **Hugging Face 完整链接** 或 **模型 ID**（如 `https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct`，未来 Qwen 出新版直接替换链接即可）。
+   * H100 80GB 默认开启 **FP8 + FP8 KV Cache + Prefix Caching**，可直接跑 **256K** 上下文；如需外推到 **512K / 1M**，勾选 `ENABLE_YARN_EXTEND` 即可。
+   * 如遇最新刚发布的模型报架构不认识，回第 **2️⃣** 步把 `VLLM_CHANNEL` 切为 `nightly` 或勾选 `UPGRADE_TRANSFORMERS_MAIN`。
+3. 第 **4️⃣** 步就绪后会弹出绿色信息卡，包含 `Base URL`、`API Key` 和 `Model ID`：
+   * **接本地 VS Code（Cline / Roo Code / Continue / OpenCode）**：Provider 选 **`OpenAI Compatible`**，粘贴卡片里的三项即可直接代理写项目。
+   * **直接在浏览器聊天 / 给多模态模型传图**：继续运行第 **6️⃣** 步打开 Gradio 界面，点击按钮即可把对话一键保存为 Markdown 到 Google Drive。
+4. 用完务必运行第 **7️⃣** 步停止服务，并点 Colab 右上角 **「断开连接并删除运行时」** 停止扣算力单元。
 
 ---
 
-## 三、进入 ComfyUI 后怎么最快出片（零连线）
+## 🎬 使用指南 B：ComfyUI 文生视频全能工作站
 
-1. 进入 ComfyUI 后，点击左侧边栏 **`Workflows（工作流）`** 图标，直接双击已自动同步并匹配好 PRO 6000 权重的工作流：
-   * `01_Wan2.2_14B_T2V_PRO6000.json`（Wan 2.2 14B 满血文生视频）
-   * `04_LTX2.5_T2V_AudioVideo.json` / `05_LTX2.5_TwoStage_2xUpscale.json`（LTX-2.5 音画同步 + 2x 空间放大）
-   * `06_Hunyuan1.5_720p_T2V_PRO6000.json`（HunyuanVideo 1.5 720p 电影质感）
-   *(也可以在左上角 `Workflow -> Browse Templates` 浏览更多官方内置模板。)*
-2. 打开本仓库的 [**`PROMPTS_GUIDE.md`（提示词与黄金参数手册）**](./PROMPTS_GUIDE.md)，复制任意一套精选提示词粘贴进正向提示词节点。
-3. 点击 **`Run / Queue Prompt`**，成品会自动同步落盘到你的 **`Google Drive / ComfyUI_Video / output/`**。
+1. 点击上方 **文生视频工作站** 的 **Open in Colab** 徽章，在运行时里选 **G4 (PRO 6000 96GB)**、**H100 (80GB)** 或 **A100 (80GB/40GB)**。
+2. 按顺序运行 **1️⃣ → 2️⃣ → 3️⃣ → 4️⃣ → 6️⃣**：
+   * 第 **2️⃣** 步自动在 Google Drive 创建 `MyDrive/ComfyUI_Video/`（`output/`、`input/`、`workflows/` 实时持久化）。
+   * 第 **4️⃣** 步勾选想要的视频模型（A100 40GB 选 `fp8_scaled` / `int8`，80GB+ 可直选 `fp16` / `bf16` 满血版），会自动同步官方工作流并替换好权重名到 `workflows/`。
+   * 第 **6️⃣** 步弹出 ComfyUI 公网链接，进入后点左侧栏 **`Workflows`** 直接打开已适配好的工作流，参考 [`PROMPTS_GUIDE.md`](./PROMPTS_GUIDE.md) 粘贴提示词点击 **`Run`** 即可出片。
+3. 建议一次先勾选 **1–2 套**视频模型避免撑爆约 200GB 的本地 SSD；想换模型时用第 **7️⃣** 步一键清理本地模型缓存（不会影响 Google Drive 中的成品视频）。
 
 ---
 
-## 四、RTX PRO 6000 使用与省钱建议
+## ⚠️ 算力与省钱小贴士
 
-* **模型别一次性全选**：Colab 本地磁盘一般约 200 GB 左右，Wan 2.2 14B fp16（~56 GB）+ LTX-2.5 22B bf16（~68 GB）+ HunyuanVideo 1.5 fp16（~40 GB）全勾会很吃紧。建议**一次先勾 1–2 套**，想换另一套时用第 7️⃣ 步清理本地模型缓存再下（Colab 机房拉 Hugging Face 通常几十秒到两分钟就能下完）。
-* **算力消耗提醒**：G4（RTX PRO 6000 96GB）消耗速率约 **8.7 CU/小时**（Pro+ 每月 600 CU 约可跑 ~68 小时）。
-* **用完务必停机**：点击第 6️⃣ 步单元格左侧 `■` 停止服务，等 5–10 秒确保 Google Drive 完成文件落盘，然后点击 Colab 右上角 **`断开连接并删除运行时`**，避免空闲扣算力单元。
+* **H100 (80GB)** 约消耗 **18 CU/小时**；**G4 PRO 6000 (96GB)** 约 **8.7 CU/小时**；**A100** 约 **5.4–10.6 CU/小时**。
+* 结束使用前先停止服务、等 **5–10 秒**确保 Google Drive 同步完成，再点击 Colab 右上角 **「断开连接并删除运行时」**。
