@@ -1,6 +1,6 @@
 # 🎬 文生视频提示词实战与 PRO 6000 (96GB) 黄金参数手册
 
-本指南面向 **Wan 2.2**、**LTX-2.5** 和 **HunyuanVideo 1.5** 三大开源视频模型，结合 **RTX PRO 6000（96GB 显存）** 的满血算力整理，所有提示词均可直接复制进 ComfyUI 节点出片。
+本指南面向 **Wan 2.2**、**LTX-2.5**、**HunyuanVideo 1.5** 和 **MiniMax H3（海螺 3.0 + Open-H3-Regenerate-2K-IC）** 四大开源视频模型，结合 **RTX PRO 6000（96GB 显存）** 的满血算力整理，所有提示词均可直接复制进 ComfyUI 节点出片。
 
 > **通用核心原则**：现代视频大模型不再吃“堆砌画质标签（`masterpiece, 8k, best quality`）”。请像**电影摄影师写分镜脚本**一样，用自然流畅的现在时句子描述：**镜头景别 + 主体外观 + 随时间推进的连续动作 + 环境动态 + 运镜方式 + 光影氛围**。
 
@@ -123,7 +123,44 @@ Slow cinematic low-angle dolly-forward shot inside a quiet traditional courtyard
 
 ---
 
-## 四、通用电影运镜词典（中英对照）
+## 四、MiniMax H3（海螺 3.0 开源版）— 原生立体声音画同步 & 2K 精修放大
+
+MiniMax H3 基于 Qwen3-VL-32B 强多模态理解，**单次推理即可生成 768p 电影画面 + 32 kHz 立体声对白/音效（支持中英等多语种精准口型同步）**，分为 **FL2VA**（文生视频 + 首帧/尾帧/首尾帧图生视频）与 **Ref2VA**（多图/音视频参考主体一致性），并可搭配 **Open-H3-Regenerate-2K-IC** 将 768p 草稿原位精修至 **2K（2560×1440）**。
+
+### 1. PRO 6000 (96GB) 黄金参数
+* **推荐原生分辨率**：横屏 `1344 × 768`（16:9，与 2K-IC 精修无缝衔接）、竖屏 `768 × 1344`（9:16）或电影宽银幕 `1536 × 640`（21:9）
+* **推荐帧数与帧率**：`124` 帧（约 5.17 秒 @ 24fps，也是 `Open-H3-Regenerate-2K-IC` 标准预处理帧数）；原生支持 4–15 秒连续片段
+* **推荐加速模式**：
+  * **FL2VA（T2V / I2V / 续写）**：官方模板默认挂 `minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors`（8 步高质量，兼顾动态与细节）；极速刷分镜可切 4 步 Turbo LoRA
+  * **Ref2VA（参考主体一致）**：官方模板默认挂 `minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors`（4 步），提示词中用 `<Picture 1>`、`<Video 1>`、`<Audio 1>` 显式指代输入素材
+* **Open-H3-Regenerate-2K-IC 两阶段 2K 精修（`12_MiniMaxH3_OpenRegenerate2K_IC.json`）**：
+  1. 先用 `08_MiniMaxH3_T2V_AudioVideo.json` 等工作流生成 768p 草稿（建议 `1344×768`、`124` 帧 @ 24fps），将成片放进 Google Drive `ComfyUI_Video/input/`。
+  2. 打开 `12_MiniMaxH3_OpenRegenerate2K_IC.json`，在 **Load Video** 选入草稿，在 **Open-H3 IC · Official Prompt** 填入原始提示词（留空也可）。
+  3. 保持默认 `up3` 3 步 Sigma 网格（`CFG = 1`）、目标分辨率 `2560 × 1440`（1080p 可改 `1920 × 1088`），运行后将通过 **Ref2VA 上下文锁定人物五官、文字与口型**，并由 **Sol-H3 快速 VAE** 高速解码并自动回混原始音轨。
+* **长视频多段续写**：
+  * 轻量续写：直接用已同步的 `10_MiniMaxH3_I2V_Continuation.json`
+  * 多段电影长片：使用第 3️⃣ 步预装的 **`ComfyUI_MiniMax_H3_Extender`**（支持 Motion Context 运动与音频无缝跨段延续、磁盘缓存与可选 RelayVSR ×2 放大；如需可视化分镜时间轴，可在第 3️⃣ 步勾选 `INSTALL_MINIMAX_H3_DIRECTOR`）
+
+### 2. 可直接复制的 MiniMax H3 精选 Prompt
+
+**① 中文实景人物对白（口型同步 + 立体声环境音 / FL2VA T2V）**
+```text
+中近景，35mm 电影镜头，温暖的傍晚余晖透过老上海弄堂咖啡馆的木格窗洒入室内。一位穿米白色亚麻衬衫的年轻女摄影师坐在靠窗的旧木桌前，轻抿一口热美式后抬头看向镜头，微笑着用自然柔和的中文说道：“其实最难拍的不是风景，而是光线刚落下那一秒的呼吸感。” 镜头极其缓慢地向前推进，浅景深虚化窗外走过的行人。声音包含清晰自然的女声对白、陶瓷杯轻放桌面的一声脆响、窗外隐约的微风与远处自行车铃声，无背景音乐。
+```
+
+**② 史诗动作长镜头（英文电影叙事 + 硬核声效 / FL2VA T2V）**
+```text
+Anamorphic 2.39:1 cinematic tracking shot at dusk in a rain-swept neo-noir rooftop courtyard. A lone courier in a weathered dark tactical jacket sprints across wet concrete, leaps cleanly over a low HVAC duct, slides to a halt near the rooftop ledge, and pants heavily before whispering into a collar mic: "Package secured—extraction in thirty seconds." Neon billboards flicker behind drifting mist as the camera whips smoothly from a low side-track into a tight over-the-shoulder close-up. Stereo audio captures heavy footsteps splashing on wet concrete, fabric rustling, sharp breathless speech, distant thunder, and steady rain.
+```
+
+**③ 参考主体一致（搭配 `11_MiniMaxH3_R2V_Reference.json` 使用 `<Picture 1>`）**
+```text
+Medium tracking shot on a sunlit Tokyo pedestrian crosswalk in late afternoon. The person from <Picture 1> walks confidently toward the camera wearing the exact same outfit, pauses briefly to adjust their headphones, looks toward a glowing storefront window, and says casually in English: "Wait right here—this place is even better than I remembered." Smooth handheld gimbal motion, natural street bokeh. Stereo audio captures crisp voice dialogue, soft sneakers on asphalt, pedestrian crossing chime, and lively city street ambience.
+```
+
+---
+
+## 五、通用电影运镜词典（中英对照）
 
 直接加在提示词末尾即可精准控制镜头语言：
 

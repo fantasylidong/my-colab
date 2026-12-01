@@ -7,10 +7,10 @@
    * 文件：[`vLLM_H100_Coding_Station.ipynb`](./vLLM_H100_Coding_Station.ipynb)
    * 直接粘贴任意 Hugging Face 链接（如最新版 Qwen 3.x / 3.8 / 4.x、Devstral、DeepSeek 或视觉多模态 VLM），自动预检显存与上下文上限，开启 **FP8 + FP8 KV Cache + Prefix Caching**，一键暴露带安全 `API_KEY` 的 **OpenAI 兼容公网 API**（直连本地 VS Code 的 Cline / Roo Code / Continue）并自带可选 **多模态 Gradio 网页聊天室（对话自动存 Google Drive）**。
 
-2. **🎬 ComfyUI 文生视频全能工作站（Wan 2.2 / LTX-2.5 音画同步 / HunyuanVideo 1.5）**
+2. **🎬 ComfyUI 文生视频全能工作站（Wan 2.2 / MiniMax H3 音画同步+2K精修 / LTX-2.5 / HunyuanVideo 1.5）**
    [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/fantasylidong/my-colab/blob/main/ComfyUI_PRO6000_Video_Studio.ipynb)
    * 文件：[`ComfyUI_PRO6000_Video_Studio.ipynb`](./ComfyUI_PRO6000_Video_Studio.ipynb) ｜ 提示词手册：[`PROMPTS_GUIDE.md`](./PROMPTS_GUIDE.md)
-   * 支持在 ComfyUI 中一键切换三大主流开源视频模型，自动同步并适配高显存权重工作流，所有生成的视频、参考图与工作流实时自动保存到 **Google Drive**。
+   * 支持在 ComfyUI 中一键切换四大主流开源视频模型（含 **MiniMax H3 FL2VA / Ref2VA + NVIDIA Open-H3-Regenerate-2K-IC 2K 精修放大**与长视频续写插件），自动同步并适配高显存权重工作流，所有生成的视频、参考图与工作流实时自动保存到 **Google Drive**。
 
 ---
 
@@ -33,7 +33,7 @@
 1. 点击上方 **文生视频工作站** 的 **Open in Colab** 徽章，在运行时里选 **G4 (PRO 6000 96GB)**、**H100 (80GB)** 或 **A100 (80GB/40GB)**。
 2. 按顺序运行 **1️⃣ → 2️⃣ → 3️⃣ → 4️⃣ → 6️⃣**：
    * 第 **2️⃣** 步自动在 Google Drive 创建 `MyDrive/ComfyUI_Video/`（`output/`、`input/`、`workflows/` 实时持久化）。
-   * 第 **4️⃣** 步勾选想要的视频模型（A100 40GB 选 `fp8_scaled` / `int8`，80GB+ 可直选 `fp16` / `bf16` 满血版），会自动同步官方工作流并替换好权重名到 `workflows/`。
+   * 第 **4️⃣** 步勾选想要的视频模型（A100 40GB 选 `fp8_scaled` / `pruned_fp8_scaled` / `int8`，80GB+ 可直选 `fp16` / `bf16` / `pruned_bf16` 满血版；MiniMax H3 还支持勾选 **`Open-H3-Regenerate-2K-IC`** 自动补齐 2K 精修套件），会自动同步官方工作流并替换好权重名到 `workflows/`。
    * 第 **6️⃣** 步弹出 ComfyUI 公网链接，进入后点左侧栏 **`Workflows`** 直接打开已适配好的工作流，参考 [`PROMPTS_GUIDE.md`](./PROMPTS_GUIDE.md) 粘贴提示词点击 **`Run`** 即可出片。
 3. 建议一次先勾选 **1–2 套**视频模型避免撑爆约 200GB 的本地 SSD；想换模型时用第 **7️⃣** 步一键清理本地模型缓存（不会影响 Google Drive 中的成品视频）。
 
