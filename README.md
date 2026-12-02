@@ -47,8 +47,10 @@
 
 ## 🎬 使用指南 C：ComfyUI 文生视频工作站（`ComfyUI_PRO6000_Video_Studio.ipynb`）
 
-1. 点击上方 **文生视频工作站** 的 **Open in Colab** 徽章，依次运行 **1️⃣ → 2️⃣ → 3️⃣ → 4️⃣ → 6️⃣**。
-2. 所有生成视频、输入参考图与自动适配好的工作流实时保存在 `Google Drive / ComfyUI_Video/`，提示词直接参考 [`PROMPTS_GUIDE.md`](./PROMPTS_GUIDE.md)。
+1. 点击上方 **文生视频工作站** 的 **Open in Colab** 徽章，首次依次运行 **1️⃣ → 2️⃣ → 3️⃣ → 4️⃣ → 6️⃣**；配置好以后，下次直接点 **`代码执行程序 → 全部运行`** 即可约 **30–60 秒** 从网盘快照自动恢复。
+2. 默认开启 **Ultra 30TB / 大容量网盘持久化模式**（`CACHE_MODELS_ON_DRIVE = True`、`ENABLE_ENV_SNAPSHOT = True`）：四大模型（Wan 2.2 / MiniMax H3 + Open-H3-Regenerate-2K-IC / LTX-2.5 / HunyuanVideo 1.5）可全部囤在 `Google Drive / ComfyUI_Video/models/` 免重下，支持 `direct_symlink`（直连 30TB 全库）与 `ssd_preheat`（活跃模型预热至本地 SSD）双模式，且第 **7️⃣** 步支持一键保存 ComfyUI Manager 新装插件快照。*(免费 15GB 网盘只需在第 2️⃣ 步取消勾选 `CACHE_MODELS_ON_DRIVE`。)*
+3. 第 **6️⃣** 步内置 **Google Drive 视频画廊入口（`/drive-gallery`）** 与 **智能空闲自动断开省算力（`IDLE_SHUTDOWN_MINUTES = 25`）**：启动卡片与 ComfyUI 左下角均可一键打开画廊，直接流式播放/原画下载 Google Drive `output/` 里的全部视频（免等网盘转码），并支持一键把 768p 草稿送进 `input/` 做 2K 精修；有任务生成、排队或下载期间绝不断电，空闲超时自动落盘并释放 GPU 停扣费。
+4. 第 **7️⃣** 步支持免开 ComfyUI 直接推送下载 Google Drive 最新视频、保存 ComfyUI Manager 新装插件快照，提示词直接参考 [`PROMPTS_GUIDE.md`](./PROMPTS_GUIDE.md)。
 
 ---
 
